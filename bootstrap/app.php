@@ -14,12 +14,6 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        // Session (cookie) auth for the first-party SPA on /api routes: requests from a
-        // SANCTUM_STATEFUL_DOMAINS origin get a session and CSRF checks, so `auth:sanctum`
-        // accepts the logged-in user. Bearer-token requests (email/password login, API key
-        // token exchange) are untouched.
-        $middleware->statefulApi();
-
         $middleware->api(prepend: [
             ForceJsonResponse::class,
         ])->alias([

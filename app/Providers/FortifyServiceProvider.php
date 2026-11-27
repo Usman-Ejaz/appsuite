@@ -11,9 +11,8 @@ use Illuminate\Support\Str;
 use Laravel\Fortify\Fortify;
 
 /**
- * Fortify runs headless for the first-party SPA: its view routes are off (`fortify.views`), so it
- * answers with Fortify's own JSON responses. Registration is disabled; users are created through
- * the Identity endpoints.
+ * Fortify runs headless: its view routes are off (`fortify.views`), so it answers with Fortify's
+ * own JSON responses. Registration is disabled; users are created through the Identity endpoints.
  */
 class FortifyServiceProvider extends ServiceProvider
 {
