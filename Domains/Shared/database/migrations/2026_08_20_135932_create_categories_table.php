@@ -18,7 +18,7 @@ return new class extends Migration
             $table->string('name');
             $table->string('slug');
             $table->text('description')->nullable();
-            $table->boolean('is_featured');
+            $table->boolean('is_featured')->default(false);
             $table->string('status');
             $table->string('app_code');
             $table->foreignIdFor(Category::class, 'parent_id')
